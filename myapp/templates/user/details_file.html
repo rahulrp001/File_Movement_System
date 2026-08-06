@@ -1,0 +1,374 @@
+{% extends 'user/userlayout.html' %}
+{% block user %}
+
+<style>
+  .page-header-card {
+    background: #ffffff;
+    padding: 24px 28px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .page-header-card h4 {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .page-header-card p {
+    color: #64748b;
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .detail-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    margin-bottom: 24px;
+  }
+
+  .detail-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #055a30;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f1f5f9;
+    margin-bottom: 20px;
+  }
+
+  .info-table th {
+    background: #f8faf9;
+    width: 25%;
+    color: #044324;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 12px 18px;
+    border-right: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+
+  .info-table td {
+    padding: 12px 18px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 500;
+    vertical-align: middle;
+  }
+
+  .badge-status-lg {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .btn-attachment {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid #bfdbfe;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn-attachment:hover {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  /* ACTION CARD STYLING */
+  .action-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    position: sticky;
+    top: 96px;
+  }
+
+  .action-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .action-subtitle {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    font-weight: 700;
+    color: #334155;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+  }
+
+  .form-control, .form-select {
+    border-radius: 10px;
+    background: #f8faf9;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  .form-control:focus, .form-select:focus {
+    background: #ffffff;
+    border-color: #0b7a3b;
+    box-shadow: 0 0 0 3px rgba(11, 122, 59, 0.15);
+  }
+
+  .btn-move-file {
+    background: linear-gradient(135deg, #0b7a3b, #059669);
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(11, 122, 59, 0.3);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-move-file:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(11, 122, 59, 0.4);
+  }
+
+  .history-table th {
+    background: #f8faf9;
+    color: #044324;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 12px 14px;
+  }
+
+  .history-table td {
+    padding: 12px 14px;
+    font-size: 13.5px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 991.98px) {
+    .action-card {
+      position: static;
+      margin-top: 24px;
+    }
+  }
+</style>
+
+<!-- PAGE HEADER -->
+<div class="page-header-card">
+  <div>
+    <h4><i class="fa-solid fa-file-contract text-success me-2"></i>File Details - {{ab.file_no}}</h4>
+    <p>View file information, movement history and take action</p>
+  </div>
+</div>
+
+<div class="row">
+  <!-- LEFT COLUMN: FILE INFO & HISTORY -->
+  <div class="col-lg-8 col-md-12">
+    
+    <!-- FILE INFO CARD -->
+    <div class="detail-card">
+      <div class="detail-title">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>File Overview</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered info-table align-middle mb-0">
+          <tbody>
+            <tr>
+              <th>File No</th>
+              <td class="fw-bold text-success">{{ab.file_no}}</td>
+            </tr>
+            <tr>
+              <th>Subject</th>
+              <td class="fw-semibold">{{ab.subject}}</td>
+            </tr>
+            <tr>
+              <th>Create User</th>
+              <td><span class="badge bg-light text-dark border px-2 py-1"><i class="fa-regular fa-user me-1"></i>{{ab.create_user}}</span></td>
+            </tr>
+            <tr>
+              <th>Current User</th>
+              <td><span class="badge bg-light text-dark border px-2 py-1"><i class="fa-solid fa-user-tag me-1"></i>{{ab.current_user}}</span></td>
+            </tr>
+            <tr>
+              <th>Department</th>
+              <td><span class="badge bg-emerald text-emerald border px-2 py-1"><i class="fa-solid fa-building me-1"></i>{{ab.department}}</span></td>
+            </tr>
+            <tr>
+              <th>Priority</th>
+              <td>
+                {% if ab.priority == "High" %}
+                  <span class="badge bg-danger-subtle text-danger border border-danger-subtle fw-bold px-3 py-1">High</span>
+                {% elif ab.priority == "Medium" %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-bold px-3 py-1">Medium</span>
+                {% else %}
+                  <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fw-bold px-3 py-1">Low</span>
+                {% endif %}
+              </td>
+            </tr>
+            <tr>
+              <th>Description</th>
+              <td class="text-muted">{{ab.description|default:"No description provided."}}</td>
+            </tr>
+            <tr>
+              <th>Attachment</th>
+              <td>
+                {% if ab.file %}
+                  <a href="{{ab.file.url}}" class="btn-attachment" target="_blank">
+                    <i class="fa-solid fa-paperclip"></i> Click Here to View
+                  </a>
+                {% else %}
+                  <span class="text-muted italic"><i class="fa-solid fa-file-circle-xmark me-1"></i>File Not Available</span>
+                {% endif %}
+              </td>
+            </tr>
+            <tr>
+              <th>Status</th>
+              <td><span class="badge-status-lg">{{ab.status}}</span></td>
+            </tr>
+            <tr>
+              <th>Date</th>
+              <td class="text-muted small"><i class="fa-regular fa-calendar-days me-1"></i>{{ab.create_at}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MOVEMENT HISTORY CARD -->
+    <div class="detail-card">
+      <div class="detail-title">
+        <i class="fa-solid fa-route"></i>
+        <span>File Movement History</span>
+      </div>
+      <p class="text-muted small mb-3">Track all movements and actions taken on this file</p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover history-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>File No</th>
+              <th>From User</th>
+              <th>To User</th>
+              <th>Action</th>
+              <th>Remark</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in fileh %}
+            <tr>
+              <td class="fw-bold text-success">{{i.File_no}}</td>
+              <td><span class="badge bg-light text-dark border px-2 py-1">{{i.current_user}}</span></td>
+              <td><span class="badge bg-light text-dark border px-2 py-1">{{i.forwarded_user}}</span></td>
+              <td><span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">{{i.action}}</span></td>
+              <td class="text-muted">{{i.remark}}</td>
+              <td class="small text-muted">{{i.create_at}}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="text-center py-4 text-muted">
+                <i class="fa-solid fa-timeline me-2"></i>No movement history found.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT COLUMN: ACTION FORM -->
+  <div class="col-lg-4 col-md-12">
+    <div class="action-card">
+      <div class="action-title"><i class="fa-solid fa-sliders text-success me-2"></i>File Action</div>
+      <div class="action-subtitle">Forward or update the status of this file</div>
+
+      {% if ab.status != "close" %}
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Current User</label>
+          <input type="text" name="current_user" value="{{ab.current_user}}" class="form-control" readonly>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Move / Action</label>
+          <select name="action" class="form-select">
+            <option value="">--Select--</option>
+            <option value="forwarded">forwarded</option>
+            <option value="approve">approve</option>
+            <option value="reject">reject</option>
+            <option value="close">close</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Forward To</label>
+          <select name="forwarded_user" class="form-select">
+            <option value="">--Select User--</option>
+            {% for i in ur %}
+            <option value="{{i.username}}">{{i.username}}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Remark</label>
+          <textarea name="remark" class="form-control" rows="3" placeholder="Enter remarks or instructions..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-move-file">
+          <i class="fa-solid fa-paper-plane"></i> Move File
+        </button>
+      </form>
+      {% else %}
+      <div class="alert alert-danger text-center fw-bold p-3 rounded-3 mb-0" role="alert">
+        <i class="fa-solid fa-lock fa-2x mb-2 d-block"></i>
+        This file is closed.<br><small class="fw-normal">No further action can be taken on this record.</small>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

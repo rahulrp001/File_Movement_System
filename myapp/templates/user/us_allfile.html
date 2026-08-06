@@ -1,0 +1,173 @@
+{% extends 'user/userlayout.html' %}
+{% block user %}
+
+<style>
+  .page-header-card {
+    background: #ffffff;
+    padding: 24px 28px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .page-header-card h4 {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .page-header-card p {
+    color: #64748b;
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .section-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  }
+
+  .table-custom {
+    margin-bottom: 0;
+  }
+
+  .table-custom th {
+    background: #f8faf9;
+    color: #044324;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 18px;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+  }
+
+  .table-custom td {
+    padding: 16px 18px;
+    vertical-align: middle;
+    color: #334155;
+    font-size: 14px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .table-custom tbody tr {
+    transition: background-color 0.2s ease;
+  }
+
+  .table-custom tbody tr:hover {
+    background-color: #f8faf9;
+  }
+
+  .badge-status {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+  }
+
+  .btn-attachment {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid #bfdbfe;
+    transition: all 0.2s ease;
+  }
+
+  .btn-attachment:hover {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+  }
+
+  .no-file-text {
+    color: #94a3b8;
+    font-size: 13px;
+    font-style: italic;
+    margin: 0;
+  }
+</style>
+
+<!-- PAGE HEADER -->
+<div class="page-header-card">
+  <div>
+    <h4><i class="fa-solid fa-layer-group text-success me-2"></i>My All Files</h4>
+    <p>Open file, track movement and take action</p>
+  </div>
+</div>
+
+<!-- DATA TABLE CARD -->
+<div class="section-card">
+  <div class="table-responsive">
+    <table class="table table-custom align-middle">
+      <thead>
+        <tr>
+          <th>File No</th>
+          <th>Subject</th>
+          <th>Create User</th>
+          <th>Attachment</th>
+          <th>Current User</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in ab %}
+        <tr>
+          <td class="fw-bold text-success">{{i.file_no}}</td>
+          <td class="fw-semibold">{{i.subject}}</td>
+          <td>
+            <span class="badge bg-light text-dark border px-2 py-1"><i class="fa-regular fa-user me-1"></i>{{i.create_user}}</span>
+          </td>
+          <td>
+            {% if i.file %}
+              <a href="{{i.file.url}}" class="btn-attachment" target="_blank">
+                <i class="fa-solid fa-paperclip"></i> Click Here
+              </a>
+            {% else %}
+              <p class="no-file-text"><i class="fa-solid fa-file-circle-xmark me-1"></i>No File Attached</p>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge bg-light text-dark border px-2 py-1"><i class="fa-solid fa-user-tag me-1"></i>{{i.current_user}}</span>
+          </td>
+          <td>
+            <span class="badge-status">{{i.status}}</span>
+          </td>
+          <td class="text-muted small">{{i.create_at}}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center py-4 text-muted">
+            <i class="fa-solid fa-folder-open fa-2x mb-2 d-block text-secondary opacity-50"></i>
+            No files available in your record.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

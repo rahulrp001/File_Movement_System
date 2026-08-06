@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Login - Green Gas Limited</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(3, 35, 20, 0.95), rgba(5, 70, 37, 0.92)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .login-container {
+      max-width: 1000px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* LEFT BRAND PANEL */
+    .left-panel {
+      background: linear-gradient(145deg, #054425 0%, #0b7a3b 60%, #033c1e 100%);
+      color: #ffffff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .left-panel::after {
+      content: "";
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 260px;
+      height: 260px;
+      background: rgba(16, 185, 129, 0.12);
+      border-radius: 50%;
+    }
+
+    .logo-box {
+      background: #ffffff;
+      padding: 10px 16px;
+      border-radius: 16px;
+      width: fit-content;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-box img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .left-panel h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .left-panel p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .feature-item i {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #34d399;
+    }
+
+    /* RIGHT FORM PANEL */
+    .right-panel {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .brand-tag {
+      background: #ecfdf5;
+      color: #047857;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-block;
+      margin-bottom: 16px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .right-panel h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .right-panel p {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .input-box {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .input-box label {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #334155;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .input-field-wrap {
+      position: relative;
+    }
+
+    .input-field-wrap i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #059669;
+      font-size: 16px;
+    }
+
+    .form-control {
+      height: 52px;
+      border-radius: 12px;
+      padding-left: 48px;
+      background: #f8faf9;
+      border: 1px solid #cbd5e1;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      background: #ffffff;
+      border-color: #0b7a3b;
+      box-shadow: 0 0 0 4px rgba(11, 122, 59, 0.15);
+    }
+
+    .btn-login {
+      height: 54px;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0b7a3b, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(11, 122, 59, 0.3);
+      cursor: pointer;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(11, 122, 59, 0.4);
+      color: #ffffff;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 22px;
+      font-weight: 700;
+      color: #0b7a3b;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: #033c1e;
+    }
+
+    @media (max-width: 850px) {
+      .login-container {
+        grid-template-columns: 1fr;
+      }
+
+      .left-panel, .right-panel {
+        padding: 32px 24px;
+      }
+
+      .left-panel h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div>
+        <div class="logo-box">
+          <img src="https://gglengage.com/images/ggllogo.png" alt="GGL Logo" />
+        </div>
+        <h1>File Tracking System</h1>
+        <p>
+          Secure digital platform for official file upload, movement, department workflow approvals, and real-time tracking.
+        </p>
+
+        <div class="feature-item">
+          <i class="fa-solid fa-file-shield"></i>
+          <span>Secure File Management</span>
+        </div>
+        <div class="feature-item">
+          <i class="fa-solid fa-route"></i>
+          <span>Real-time File Tracking</span>
+        </div>
+        <div class="feature-item">
+          <i class="fa-solid fa-check-circle"></i>
+          <span>Department Approvals</span>
+        </div>
+      </div>
+
+      <div class="text-white-50 small mt-4">
+        &copy; 2026 Green Gas Limited. All rights reserved.
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div>
+        <span class="brand-tag"><i class="fa-solid fa-leaf me-1"></i> Green Gas Limited</span>
+        <h2>User Login</h2>
+        <p>Enter your official credentials to access the user portal</p>
+
+        <form action="{% url 'userlogcode' %}" method="POST">
+          {% csrf_token %}
+          
+          <div class="input-box">
+            <label class="form-label">Username / Email</label>
+            <div class="input-field-wrap">
+              <i class="fa-solid fa-user-shield"></i>
+              <input type="text" name="username" id="" class="form-control" placeholder="Enter username or email" required>
+            </div>
+          </div>
+
+          <div class="input-box">
+            <label class="form-label">Password</label>
+            <div class="input-field-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="" id="remember">
+              <label class="form-check-label text-muted small fw-semibold" for="remember">
+                Remember me
+              </label>
+            </div>
+            <div>
+              <a href="" class="text-success small fw-bold text-decoration-none">Forget Password?</a>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-login">
+            <i class="fa-solid fa-right-to-bracket me-2"></i> User Login
+          </button>
+        </form>
+
+        <a href="/" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i> Back to Portal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

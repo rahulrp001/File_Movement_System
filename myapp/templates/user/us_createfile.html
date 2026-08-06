@@ -1,0 +1,232 @@
+{% extends 'user/userlayout.html' %}
+{% block user %}
+
+<style>
+  .page-header-card {
+    background: #ffffff;
+    padding: 24px 28px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .page-header-card h4 {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .page-header-card p {
+    color: #64748b;
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .section-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  }
+
+  .section-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #055a30;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .form-label {
+    font-weight: 700;
+    color: #334155;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .form-control, .form-select {
+    height: 52px;
+    border-radius: 12px;
+    background: #f8faf9;
+    border: 1px solid #cbd5e1;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #0f172a;
+    transition: all 0.2s ease;
+    padding: 10px 16px;
+  }
+
+  textarea.form-control {
+    height: auto;
+    min-height: 100px;
+  }
+
+  .form-control:focus, .form-select:focus {
+    background: #ffffff;
+    border-color: #0b7a3b;
+    box-shadow: 0 0 0 4px rgba(11, 122, 59, 0.15);
+    outline: none;
+  }
+
+  .form-group-wrap {
+    margin-bottom: 22px;
+  }
+
+  .btn-submit-ggl {
+    background: linear-gradient(135deg, #0b7a3b, #059669);
+    color: #ffffff;
+    padding: 12px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(11, 122, 59, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-submit-ggl:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(11, 122, 59, 0.4);
+  }
+
+  .btn-back-ggl {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .btn-back-ggl:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+
+  @media (max-width: 768px) {
+    .section-card {
+      padding: 20px;
+    }
+  }
+</style>
+
+<!-- PAGE HEADER -->
+<div class="page-header-card">
+  <div>
+    <h4><i class="fa-solid fa-file-circle-plus text-success me-2"></i>Create File</h4>
+    <p>Upload/update file and assign it to another department employee</p>
+  </div>
+</div>
+
+<!-- FORM SECTION -->
+<div class="section-card">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="section-title mb-0">
+      <i class="fa-solid fa-folder-plus"></i>
+      File Information
+    </h4>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="row">
+      <div class="col-lg-6 col-md-6 form-group-wrap">
+        <label class="form-label"><i class="fa-solid fa-hashtag me-1 text-success"></i> File No</label>
+        <input type="text" name="file_no" class="form-control" placeholder="Auto generate if blank">
+      </div>
+
+      <div class="col-lg-6 col-md-6 form-group-wrap">
+        <label class="form-label"><i class="fa-solid fa-heading me-1 text-success"></i> Subject</label>
+        <input type="text" name="subject" class="form-control" placeholder="Auto generate if blank">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6 col-md-6 form-group-wrap">
+        <label class="form-label"><i class="fa-solid fa-triangle-exclamation me-1 text-success"></i> Priority</label>
+        <select name="priority" class="form-select">
+          <option value="">-- Select Priority --</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+
+      <div class="col-lg-6 col-md-6 form-group-wrap">
+        <label class="form-label"><i class="fa-solid fa-building-user me-1 text-success"></i> Department</label>
+        <select name="department" class="form-select">
+          <option value="">-- Select Department --</option>
+          {% for i in dp %}
+          <option value="{{i.department_name}}">{{i.department_name}}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6 col-md-6 form-group-wrap">
+        <label class="form-label"><i class="fa-solid fa-user-gear me-1 text-success"></i> Move / Assign To</label>
+        <select name="current_user" class="form-select">
+          <option value="">-- Select User --</option>
+          {% for i in em %}
+          <option value="{{i.username}}">{{i.username}}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-lg-6 col-md-6 form-group-wrap">
+        <label class="form-label"><i class="fa-solid fa-paperclip me-1 text-success"></i> Attachment</label>
+        <input type="file" name="file" class="form-control">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12 form-group-wrap">
+        <label class="form-label"><i class="fa-solid fa-align-left me-1 text-success"></i> Descriptions</label>
+        <textarea name="description" id="" class="form-control" rows="3" placeholder="Enter file details or summary..."></textarea>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12 form-group-wrap">
+        <label class="form-label"><i class="fa-solid fa-comment-dots me-1 text-success"></i> Remark</label>
+        <textarea name="remark" id="" class="form-control" rows="3" placeholder="Enter additional remark..."></textarea>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 mt-3">
+      <button type="submit" class="btn-submit-ggl">
+        <i class="fa-solid fa-floppy-disk"></i> Save File
+      </button>
+      <a href="/" class="btn-back-ggl">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock user %}

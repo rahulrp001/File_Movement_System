@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Official Portal - Green Gas Limited</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(3, 35, 20, 0.95), rgba(5, 70, 37, 0.92)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .portal-container {
+      max-width: 1000px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* LEFT BRAND PANEL */
+    .left-panel {
+      background: linear-gradient(145deg, #054425 0%, #0b7a3b 60%, #033c1e 100%);
+      color: #ffffff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .left-panel::after {
+      content: "";
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 260px;
+      height: 260px;
+      background: rgba(16, 185, 129, 0.12);
+      border-radius: 50%;
+    }
+
+    .logo-box {
+      background: #ffffff;
+      padding: 10px 16px;
+      border-radius: 16px;
+      width: fit-content;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-box img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .left-panel h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .left-panel p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .feature-item i {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #34d399;
+    }
+
+    /* RIGHT PANEL */
+    .right-panel {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .brand-tag {
+      background: #ecfdf5;
+      color: #047857;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-block;
+      margin-bottom: 16px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .right-panel h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .right-panel p {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .login-choice-card {
+      text-decoration: none;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      background: #f8faf9;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .login-choice-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(11, 122, 59, 0.14);
+      border-color: #0b7a3b;
+      background: #ffffff;
+    }
+
+    .icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .admin-icon-bg {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .user-icon-bg {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .login-choice-card h4 {
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    .login-choice-card p {
+      color: #64748b;
+      font-size: 13.5px;
+      margin: 0;
+    }
+
+    @media (max-width: 850px) {
+      .portal-container {
+        grid-template-columns: 1fr;
+      }
+
+      .left-panel, .right-panel {
+        padding: 32px 24px;
+      }
+
+      .left-panel h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="portal-container">
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div>
+        <div class="logo-box">
+          <img src="https://gglengage.com/images/ggllogo.png" alt="GGL Logo" />
+        </div>
+        <h1>File Tracking System</h1>
+        <p>
+          Secure digital platform for official file upload, movement, department workflow approvals, and real-time tracking.
+        </p>
+
+        <div class="feature-item">
+          <i class="fa-solid fa-file-shield"></i>
+          <span>Secure File Management</span>
+        </div>
+        <div class="feature-item">
+          <i class="fa-solid fa-route"></i>
+          <span>Real-time File Tracking</span>
+        </div>
+        <div class="feature-item">
+          <i class="fa-solid fa-check-circle"></i>
+          <span>Department Approvals</span>
+        </div>
+      </div>
+
+      <div class="text-white-50 small mt-4">
+        &copy; 2026 Green Gas Limited. All rights reserved.
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div>
+        <span class="brand-tag"><i class="fa-solid fa-leaf me-1"></i> Green Gas Limited</span>
+        <h2>Official Portal</h2>
+        <p>Please select your login role to continue</p>
+
+        <a href="{% url 'adminlogin' %}" class="login-choice-card">
+          <div class="icon-wrap admin-icon-bg">
+            <i class="fa-solid fa-user-gear"></i>
+          </div>
+          <div>
+            <h4>Admin Login</h4>
+            <p>Department setup, user controls & executive tracking.</p>
+          </div>
+        </a>
+
+        <a href="{% url 'userlogcode' %}" class="login-choice-card">
+          <div class="icon-wrap user-icon-bg">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <div>
+            <h4>User Login</h4>
+            <p>Upload, update, move and track your assigned files.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
