@@ -203,16 +203,15 @@ def empadd(request):
                 Green Gas Limited (GGL)
                 """
 
-            try:
-                send_mail(
+            send_mail(
                     "GGL File Tracking System - Login Credentials",
                     message,
                     settings.EMAIL_HOST_USER,
                     [username],
-                    fail_silently=True
+                    fail_silently=False
                 )
-            except Exception:
-                pass
+                
+                
             return redirect('empadd')
         dp = adddepartment.objects.all()
         return render(request, 'admin/empadd.html', {'dp': dp})
